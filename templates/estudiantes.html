@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Estudiantes{% endblock %}
+
+{% block content %}
+<h1>Estudiantes</h1>
+
+<form method="POST" action="{% if editar %}{{ url_for('estudiantes.actualizar', id=editar[0]) }}{% else %}{{ url_for('estudiantes.listar_y_crear') }}{% endif %}" class="form-box">
+    <input type="text" name="nombre" placeholder="Nombre" value="{{ editar[1] if editar else '' }}" required>
+    <input type="number" name="edad" placeholder="Edad" value="{{ editar[2] if editar else '' }}" required>
+    <input type="text" name="grado" placeholder="Grado" value="{{ editar[3] if editar else '' }}" required>
+    <button type="submit">{% if editar %}Actualizar{% else %}Guardar{% endif %}</button>
+    {% if editar %}
+        <a href="{{ url_for('estudiantes.listar_y_crear') }}">Cancelar</a>
+    {% endif %}
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Grado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for est in estudiantes %}
+        <tr>
+            <td>{{ est[0] }}</td>
+            <td>{{ est[1] }}</td>
+            <td>{{ est[2] }}</td>
+            <td>{{ est[3] }}</td>
+            <td class="acciones">
+                <a href="{{ url_for('estudiantes.editar_form', id=est[0]) }}">Editar</a>
+                <form method="POST" action="{{ url_for('estudiantes.eliminar', id=est[0]) }}">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

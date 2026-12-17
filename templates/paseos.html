@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Bitácora de Paseos{% endblock %}
+
+{% block content %}
+<h1>Bitácora de Paseos</h1>
+
+<form method="POST" action="{% if editar %}{{ url_for('paseos.actualizar', id=editar[0]) }}{% else %}{{ url_for('paseos.listar_y_crear') }}{% endif %}" class="form-box">
+    <select name="estudiante_id" required>
+        <option value="">Seleccione estudiante</option>
+        {% for est in estudiantes %}
+            <option value="{{ est[0] }}" {% if editar and editar[1] == est[0] %}selected{% endif %}>
+                {{ est[1] }}
+            </option>
+        {% endfor %}
+    </select>
+    <input type="text" name="accion" placeholder="Acción" value="{{ editar[2] if editar else 'REGISTRO_PASEO' }}" required>
+    <input type="text" name="detalle" placeholder="Detalle" value="{{ editar[3] if editar else '' }}" required>
+    <button type="submit">{% if editar %}Actualizar{% else %}Guardar{% endif %}</button>
+    {% if editar %}
+        <a href="{{ url_for('paseos.listar_y_crear') }}">Cancelar</a>
+    {% endif %}
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Acción</th>
+            <th>Detalle</th>
+            <th>Fecha Registro</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in paseos %}
+        <tr>
+            <td>{{ p[0] }}</td>
+            <td>{{ p[2] if p[2] else p[1] }}</td>
+            <td>{{ p[3] }}</td>
+            <td>{{ p[4] }}</td>
+            <td>{{ p[5] }}</td>
+            <td class="acciones">
+                <a href="{{ url_for('paseos.editar_form', id=p[0]) }}">Editar</a>
+                <form method="POST" action="{{ url_for('paseos.eliminar', id=p[0]) }}">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

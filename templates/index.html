@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>Sistema de Paseos Escolares</h1>
+<p>Base de datos: <strong>postgres</strong></p>
+<div class="cards">
+    <div class="card">
+        <h2>{{ total_estudiantes }}</h2>
+        <p>Estudiantes</p>
+    </div>
+    <div class="card">
+        <h2>{{ total_paseos }}</h2>
+        <p>Registros en bitácora</p>
+    </div>
+    <div class="card">
+        <h2>{{ total_no_asisten }}</h2>
+        <p>No asisten al paseo</p>
+    </div>
+</div>
+{% endblock %}

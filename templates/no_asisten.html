@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}No Asisten al Paseo{% endblock %}
+
+{% block content %}
+<h1>Estudiantes que no asisten al paseo</h1>
+
+<form method="POST" action="{% if editar %}{{ url_for('no_asisten.actualizar', id=editar[0]) }}{% else %}{{ url_for('no_asisten.listar_y_crear') }}{% endif %}" class="form-box">
+    <select name="estudiante_id" required>
+        <option value="">Seleccione estudiante</option>
+        {% for est in estudiantes %}
+            <option value="{{ est[0] }}" {% if editar and editar[1] == est[0] %}selected{% endif %}>
+                {{ est[1] }} ({{ est[2] }})
+            </option>
+        {% endfor %}
+    </select>
+
+    <select name="motivo" required>
+        <option value="">Seleccione motivo</option>
+        {% set motivo_actual = editar[2] if editar else '' %}
+        <option value="Permiso de los padres" {% if motivo_actual == 'Permiso de los padres' %}selected{% endif %}>Permiso de los padres</option>
+        <option value="Enfermedad o cita médica" {% if motivo_actual == 'Enfermedad o cita médica' %}selected{% endif %}>Enfermedad o cita médica</option>
+        <option value="Falta de autorización" {% if motivo_actual == 'Falta de autorización' %}selected{% endif %}>Falta de autorización</option>
+        <option value="Otro motivo" {% if motivo_actual == 'Otro motivo' %}selected{% endif %}>Otro motivo</option>
+    </select>
+
+    <input type="text" name="observacion" placeholder="Observación adicional" value="{{ editar[3] if editar else '' }}">
+    <button type="submit">{% if editar %}Actualizar{% else %}Guardar{% endif %}</button>
+    {% if editar %}
+        <a href="{{ url_for('no_asisten.listar_y_crear') }}">Cancelar</a>
+    {% endif %}
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Grado</th>
+            <th>Motivo</th>
+            <th>Observación</th>
+            <th>Fecha Registro</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for n in no_asisten %}
+        <tr>
+            <td>{{ n[0] }}</td>
+            <td>{{ n[2] if n[2] else n[1] }}</td>
+            <td>{{ n[3] if n[3] else '' }}</td>
+            <td>{{ n[4] }}</td>
+            <td>{{ n[5] }}</td>
+            <td>{{ n[6] }}</td>
+            <td class="acciones">
+                <a href="{{ url_for('no_asisten.editar_form', id=n[0]) }}">Editar</a>
+                <form method="POST" action="{{ url_for('no_asisten.eliminar', id=n[0]) }}">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

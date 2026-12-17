@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Paseos Escolares{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('home.index') }}">Inicio</a>
+        <a href="{{ url_for('estudiantes.listar_y_crear') }}">Estudiantes</a>
+        <a href="{{ url_for('paseos.listar_y_crear') }}">Bitácora de Paseos</a>
+        <a href="{{ url_for('no_asisten.listar_y_crear') }}">No Asisten</a>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
